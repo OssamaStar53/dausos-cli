@@ -1,0 +1,17 @@
+# dausos-cli: lint, test and build on Linux, macOS and Windows; the build runs
+# scripts/build.sh.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: surfshark/dausos-ci/.github/workflows/go.yml@v1

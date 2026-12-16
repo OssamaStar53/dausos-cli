@@ -1,0 +1,8 @@
+dausos-cli
+dausos-cli.exe
+options.json
+auth.json
+pqs-root*.pem
+tls-root*.pem
+testing/
+/dist/

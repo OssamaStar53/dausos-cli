@@ -1,0 +1,23 @@
+{
+  "server_hostname": "vpn.example.com",
+  "server_address": "",
+  "server_port": 10000,
+  "alpn": [],
+  "pqs_root_file": "/etc/dausos/pqs-root.pem",
+  "shared_aead_label": "change-me-to-match-the-server",
+
+  "gateway_interface": "eth0",
+  "tun_name": "",
+  "dns": ["1.1.1.1", "1.0.0.1"],
+  "firewall": true,
+
+  "link_mtu": 1500,
+  "encryption": "",
+  "server_timeout": 10,
+  "workers": 1,
+  "streams": 1,
+  "tun_readers": 1,
+  "keepalive_seconds": 0,
+
+  "log_level": 0
+}

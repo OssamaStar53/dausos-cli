@@ -1,0 +1,15 @@
+# dausos-cli: on a version tag, build all six targets and publish them.
+#   git tag v1.1.0 && git push origin v1.1.0
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    uses: surfshark/dausos-ci/.github/workflows/go-release.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write

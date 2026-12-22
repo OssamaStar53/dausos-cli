@@ -5,8 +5,9 @@ package firewall
 
 // The macOS firewall, built on pf.
 //
-// Allowed: the tunnel interface, the server address, loopback, DHCP, DHCPv6
-// and IPv6 neighbor discovery. Everything else is blocked, IPv4 and IPv6.
+// Allowed: the tunnel interface, root's TCP and UDP traffic to and from the
+// server address, loopback, DHCP, DHCPv6 and IPv6 neighbor discovery.
+// Everything else is blocked, IPv4 and IPv6.
 //
 // The rules go into an anchor under "com.apple/", which the default
 // /etc/pf.conf already evaluates.
@@ -80,8 +81,8 @@ func rules(tunName, serverAddr string) string {
 		"pass quick on lo0 all no state",
 		"pass quick on " + tunName + " all no state",
 		"block drop in quick on ! " + tunName + " from any to (" + tunName + ")",
-		"pass quick from any to " + serverAddr + " no state",
-		"pass quick from " + serverAddr + " to any no state",
+		"pass out quick proto { tcp, udp } from any to " + serverAddr + " user root no state",
+		"pass in quick proto { tcp, udp } from " + serverAddr + " to any user root no state",
 		"pass quick inet proto udp from any port 68 to any port 67 no state",
 		"pass quick inet proto udp from any port 67 to any port 68 no state",
 		"block drop quick inet all",

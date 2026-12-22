@@ -16,7 +16,8 @@ func TestRules(t *testing.T) {
 	for _, want := range []string{
 		"pass quick on utun7 all no state",
 		"block drop in quick on ! utun7 from any to (utun7)",
-		"pass quick from any to 203.0.113.10 no state",
+		"pass out quick proto { tcp, udp } from any to 203.0.113.10 user root no state",
+		"pass in quick proto { tcp, udp } from 203.0.113.10 to any user root no state",
 		"block drop quick inet all",
 		"block drop quick inet6 all",
 	} {
@@ -27,6 +28,10 @@ func TestRules(t *testing.T) {
 
 	if strings.Contains(r, "port 53") {
 		t.Error("ruleset passes DNS outside the tunnel")
+	}
+
+	if strings.Contains(r, "pass quick from any to 203.0.113.10") {
+		t.Error("ruleset passes unscoped traffic to the server address")
 	}
 }
 

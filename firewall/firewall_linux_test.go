@@ -24,8 +24,8 @@ func TestRules(t *testing.T) {
 		"delete table inet dausos\n",
 		"policy drop;",
 		`iifname "tun0" accept`,
-		"ip saddr 203.0.113.10 accept",
-		"ip daddr 203.0.113.10 accept",
+		"ip saddr 203.0.113.10 meta l4proto { tcp, udp } accept",
+		"ip daddr 203.0.113.10 meta l4proto { tcp, udp } meta skuid 0 accept",
 		"udp sport 68 udp dport 67 accept",
 		`iifname "tun0" ct state established,related accept`,
 	} {
@@ -39,7 +39,7 @@ func TestRules(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if !strings.Contains(v6, "ip6 saddr 2001:db8::10 accept") || strings.Contains(v6, "ip saddr") {
+	if !strings.Contains(v6, "ip6 saddr 2001:db8::10 meta l4proto { tcp, udp } accept") || !strings.Contains(v6, "ip6 daddr 2001:db8::10 meta l4proto { tcp, udp } meta skuid 0 accept") || strings.Contains(v6, "ip saddr") || strings.Contains(v6, "ip daddr") {
 		t.Errorf("IPv6 server not keyed with ip6:\n%s", v6)
 	}
 }

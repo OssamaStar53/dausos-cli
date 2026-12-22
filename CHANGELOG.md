@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- On macOS (`pf`) and Linux (`nftables`), the firewall rules for the server address now restrict traffic to root TCP and UDP sockets (Linux outbound `meta l4proto { tcp, udp } meta skuid 0 accept`, inbound `meta l4proto { tcp, udp } accept`).
+
 ## [1.1.0] - 2026-12-16
 
 ### Versioning

@@ -169,7 +169,8 @@ on macOS stay until they are removed by hand or the machine reboots.
 ### Firewall
 
 With `firewall` set to `true`, while connected, firewall rules allow only traffic through the tunnel, traffic to and from
-the server address (on Windows, the client process), loopback, DHCP and DHCPv6, and IPv6 neighbour discovery.
+the server address (on Windows, the client process; on Linux and macOS, root's TCP and UDP sockets), loopback, DHCP and DHCPv6,
+and IPv6 neighbour discovery.
 Everything else is blocked, IPv6 included.
 
 #### Windows
@@ -181,8 +182,8 @@ Windows removes the rules when the client exits or is killed, so there is nothin
 
 #### macOS
 
-`pf` rules in the anchor `com.apple/100.dausos`. Any process may reach the server address. The connect fails if the
-main `pf` ruleset has no `anchor "com.apple/*"` rule; the default `/etc/pf.conf` has it.
+`pf` rules in the anchor `com.apple/100.dausos`. Only `root` TCP and UDP sockets may reach the server address. The
+connect fails if the main `pf` ruleset has no `anchor "com.apple/*"` rule; the default `/etc/pf.conf` has it.
 
 If the client is killed, the rules stay in place. The next start removes them, and so does:
 
@@ -192,7 +193,7 @@ sudo pfctl -a com.apple/100.dausos -F rules
 
 #### Linux
 
-`nftables` rules in the table `inet dausos`. Any process may reach the server address. Forwarded traffic, such as from
+`nftables` rules in the table `inet dausos`. Only root TCP and UDP sockets may reach the server address (outbound `meta l4proto { tcp, udp } meta skuid 0 accept`, inbound `meta l4proto { tcp, udp } accept`). Forwarded traffic, such as from
 containers, is allowed only into the tunnel, and only replies are forwarded back from it. Containers and virtual machines
 cannot reach the host.
 
